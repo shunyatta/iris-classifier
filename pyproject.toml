@@ -1,0 +1,20 @@
+[project]
+name = "iris-classifier"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Ivan",email = "eeone09@gmail.com"}
+]
+readme = "README.md"
+requires-python = "^3.13"
+dependencies = [
+    "scikit-learn (>=1.9.1,<2.0.0)",
+    "matplotlib (>=3.11.2,<4.0.0)",
+    "joblib (>=1.6.0,<2.0.0)",
+    "pytest (>=9.1.1,<10.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
