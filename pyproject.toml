@@ -6,7 +6,7 @@ authors = [
     {name = "Ivan",email = "eeone09@gmail.com"}
 ]
 readme = "README.md"
-requires-python = "^3.13"
+requires-python = ">=3.13,<4.0"
 dependencies = [
     "scikit-learn (>=1.9.1,<2.0.0)",
     "matplotlib (>=3.11.2,<4.0.0)",
@@ -14,6 +14,8 @@ dependencies = [
     "pytest (>=9.1.1,<10.0.0)"
 ]
 
+[tool.poetry]
+packages = [{ include = "iris_classifier", from = "src" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
