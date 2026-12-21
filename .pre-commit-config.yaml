@@ -12,3 +12,10 @@ repos:
         entry: poetry run ruff format
         language: system
         types: [python]
+
+      - id: pytest
+        name: Run tests
+        entry: poetry run pytest -v
+        language: system
+        pass_filenames: false
+        always_run: true

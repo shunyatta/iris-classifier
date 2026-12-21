@@ -1,4 +1,3 @@
-
 import csv
 import json
 from datetime import datetime
@@ -33,9 +32,7 @@ SPECIES = {
 def load_new_data():
     """Load and validate new labeled Iris data from CSV."""
     if not NEW_DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"New data file not found: {NEW_DATA_PATH}"
-        )
+        raise FileNotFoundError(f"New data file not found: {NEW_DATA_PATH}")
 
     x_new = []
     y_new = []
@@ -48,9 +45,7 @@ def load_new_data():
         if reader.fieldnames is None or not set(required_columns).issubset(
             reader.fieldnames
         ):
-            raise ValueError(
-                f"CSV must contain columns: {required_columns}"
-            )
+            raise ValueError(f"CSV must contain columns: {required_columns}")
 
         for row in reader:
             try:
@@ -67,14 +62,10 @@ def load_new_data():
                 y_new.append(SPECIES[species])
 
             except (TypeError, ValueError) as error:
-                raise ValueError(
-                    f"Invalid data in CSV row: {row}"
-                ) from error
+                raise ValueError(f"Invalid data in CSV row: {row}") from error
 
     if len(x_new) < 5:
-        raise ValueError(
-            "At least 5 valid new observations are required."
-        )
+        raise ValueError("At least 5 valid new observations are required.")
 
     return np.asarray(x_new), np.asarray(y_new)
 
