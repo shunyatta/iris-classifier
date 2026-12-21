@@ -1,0 +1,9 @@
+{
+    "timestamp": "2026-12-21T17:13:35.017745+00:00",
+    "new_observations": 6,
+    "current_accuracy": 0.9333333333333333,
+    "candidate_accuracy": 0.9333333333333333,
+    "accepted": true,
+    "version": "20261221_171335",
+    "model_path": "/home/runner/work/iris-classifier/iris-classifier/outputs/versions/model_20261221_171335.joblib"
+}
