@@ -1,3 +1,5 @@
+
+import json
 from pathlib import Path
 
 import joblib
@@ -24,9 +26,18 @@ def train(test_size: float = 0.2, random_state: int = 42) -> float:
     predictions = model.predict(x_test)
     accuracy = accuracy_score(y_test, predictions)
 
-    OUTPUTS_DIR.mkdir(exist_ok=True)
+    OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
 
     joblib.dump(model, OUTPUTS_DIR / "model.joblib")
+
+    metrics = {
+        "accuracy": float(accuracy),
+        "test_size": test_size,
+        "random_state": random_state,
+    }
+
+    with open(OUTPUTS_DIR / "metrics.json", "w", encoding="utf-8") as file:
+        json.dump(metrics, file, indent=4)
 
     ConfusionMatrixDisplay.from_predictions(y_test, predictions)
     plt.savefig(OUTPUTS_DIR / "confusion_matrix.png")
@@ -38,3 +49,4 @@ def train(test_size: float = 0.2, random_state: int = 42) -> float:
 if __name__ == "__main__":
     accuracy = train()
     print(f"Accuracy: {accuracy:.3f}")
+

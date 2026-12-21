@@ -1,0 +1,53 @@
+
+name: Iris Model Retraining
+
+on:
+  workflow_dispatch:
+
+  push:
+    paths:
+      - "data/new_iris.csv"
+      - "src/iris_classifier/**"
+      - ".github/workflows/retrain.yml"
+
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install dependencies
+        run: poetry install
+
+      - name: Run tests
+        run: poetry run pytest -v
+
+      - name: Run retraining
+        run: poetry run python -m iris_classifier.retrain
+
+      - name: Commit new model
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/
+          git diff --cached --quiet || git commit -m "Update trained Iris model"
+          git push
